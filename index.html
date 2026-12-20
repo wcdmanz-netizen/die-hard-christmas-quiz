@@ -38,7 +38,11 @@ h1 span{color:var(--red);text-shadow:0 4px 0 #7f1d1d}
 .progress{height:16px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin:12px 0 18px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));border-radius:999px;transition:width .5s}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:clamp(20px,4vw,38px);box-shadow:0 24px 80px rgba(0,0,0,.42)}
 .meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-weight:850;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
-.q{font-size:clamp(1.65rem,5vw,3rem);line-height:1.12;margin:18px 0 24px;letter-spacing:-.025em}
+.q{font-size:clamp(1.8rem,5.4vw,3.2rem);line-height:1.12;margin:14px 0 20px;letter-spacing:-.025em}
+.guide{display:flex;align-items:center;gap:14px;background:rgba(255,209,102,.14);border:2px solid rgba(255,209,102,.45);border-radius:24px;padding:14px 16px;margin:16px 0}.guide .kiwi{font-size:3.2rem}.guide b{font-size:1.15rem}.guide span{display:block;color:var(--muted);font-weight:800}
+.scene{font-size:clamp(3.4rem,12vw,6rem);text-align:center;line-height:1.15;padding:12px;background:rgba(255,255,255,.07);border-radius:26px;margin:14px 0}
+.listen{width:100%;border:0;border-radius:999px;background:linear-gradient(135deg,#ffd166,#ff9f1c);color:#231300;font-size:1.35rem;font-weight:1000;padding:16px;margin:0 0 16px;cursor:pointer;box-shadow:0 10px 24px rgba(255,159,28,.3)}
+.answer .icon{display:block;font-size:2.7rem;line-height:1;margin-bottom:8px}.answer{text-align:center;font-size:clamp(1.15rem,3vw,1.45rem);min-height:132px}.answer .letter{margin:0 auto 8px;display:grid}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .answer{text-align:left;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.075);color:var(--ink);border-radius:20px;padding:18px;font-size:clamp(1rem,2.7vw,1.25rem);font-weight:900;cursor:pointer;min-height:76px;transition:.18s}
 .answer:hover:not(:disabled){transform:translateY(-2px);border-color:var(--gold);background:rgba(255,209,102,.13)}
@@ -62,11 +66,11 @@ h1 span{color:var(--red);text-shadow:0 4px 0 #7f1d1d}
  <section class="hero" id="startScreen">
   <div class="eyebrow">The official family movie mission</div>
   <h1>Die Hard<br><span>Christmas Quiz</span></h1>
-  <p class="sub">Four players. Ten questions. Take turns, help each other spot the clues, and score <b>6 or more</b> to unlock Bex's prize.</p>
+  <p class="sub">Four players. Ten picture questions. Kapai reads them out loud. Score <b>6 or more</b> to unlock Bex's prize.</p>
   <div class="players" id="startPlayers"></div>
   <div class="rules"><span>🎯 10 questions</span><span>🏆 6+ wins the prize</span><span>💡 2 lifelines</span><span>👀 Watch closely</span></div>
   <button class="bigbtn" id="startBtn">Start the mission ▶</button>
-  <p style="color:var(--muted)">Best played after the movie. No timers, no trick questions for Lincoln.</p>
+  <p style="color:var(--muted)">Made for little ears and big fingers: pictures, sounds, read-aloud and no timers.</p>
  </section>
 
  <section class="game" id="gameScreen" aria-live="polite">
@@ -75,7 +79,10 @@ h1 span{color:var(--red);text-shadow:0 4px 0 #7f1d1d}
   <div class="progress"><div class="bar" id="bar"></div></div>
   <article class="card" id="card">
    <div class="meta"><span id="qMeta"></span><span id="category"></span></div>
+   <div class="guide"><div class="kiwi">🥝</div><div><b id="guideTitle">Kapai says listen!</b><span id="guideText">Tap the big yellow button and I will read it.</span></div></div>
+   <div class="scene" id="scene" aria-hidden="true">🎄</div>
    <h2 class="q" id="question"></h2>
+   <button class="listen" id="listenBtn">🔊 Listen to Kapai</button>
    <div class="answers" id="answers"></div>
    <div class="feedback" id="feedback"></div>
    <div class="tools">
@@ -104,16 +111,16 @@ const players=[
  {name:'Dad',face:'🎅',role:'Quiz Captain'}
 ];
 const questions=[
- {cat:'Meet the hero',q:'What is John McClane’s job?',a:['New York police detective','Firefighter','Taxi driver','Secret agent'],correct:0,hint:'He has come from New York, and solving trouble is literally his job.',why:'John McClane is a New York City police detective.'},
- {cat:'Christmas trip',q:'Which city has John travelled to for Christmas?',a:['Los Angeles','New York','Chicago','Las Vegas'],correct:0,hint:'His wife Holly works there, and the weather is much warmer than New York.',why:'John flies to Los Angeles to see Holly and the kids.'},
- {cat:'Family',q:'What is John’s wife’s name?',a:['Holly','Mary','Sarah','Kate'],correct:0,hint:'It is also a Christmas plant with red berries.',why:'Her name is Holly McClane, perfect for a Christmas movie.'},
- {cat:'The building',q:'What is the tall building where the Christmas party happens?',a:['Nakatomi Plaza','Empire State Building','Wayne Tower','The Shard'],correct:0,hint:'It starts with N and sounds a bit like “knock-a-tommy”.',why:'The party is at Nakatomi Plaza.'},
- {cat:'The party',q:'What are Holly and her workmates celebrating?',a:['Christmas','A birthday','Halloween','A wedding'],correct:0,hint:'There is a tree, decorations, and it is 24 December.',why:'It is the company Christmas party on Christmas Eve.'},
- {cat:'The driver',q:'Who drives John from the airport in the limousine?',a:['Argyle','Al Powell','Hans Gruber','Harry Ellis'],correct:0,hint:'His name starts with A, and he waits in the car park with music.',why:'Argyle is John’s friendly limo driver.'},
- {cat:'The baddie',q:'Who is the leader of the baddies?',a:['Hans Gruber','Darth Vader','The Grinch','Captain Hook'],correct:0,hint:'He wears a smart suit and speaks very calmly.',why:'Hans Gruber is in charge of the gang.'},
- {cat:'John’s helper',q:'Which police officer talks to John on the radio and believes him?',a:['Sergeant Al Powell','Officer Argyle','Chief Holly','Detective Hans'],correct:0,hint:'He buys Twinkies and his first name is Al.',why:'Sergeant Al Powell becomes John’s friend over the radio.'},
- {cat:'The secret plan',q:'What does Hans really want from the building’s vault?',a:['Valuable bonds, like money','Christmas presents','A giant pizza','The company Christmas tree'],correct:0,hint:'He pretends it is about politics, but really he wants something valuable.',why:'Hans wants the bearer bonds locked in the Nakatomi vault.'},
- {cat:'Bare feet',q:'Why does John spend much of the movie in bare feet?',a:['He took his shoes off to relax after flying','He lost a bet','He was going swimming','His shoes turned into presents'],correct:0,hint:'Someone on the plane told him to make fists with his toes.',why:'John removes his shoes and socks after the flight, then has no time to put them back on.'}
+ {cat:'Jacob question',scene:'🕵️‍♂️⭐',q:'What is John McClane’s job?',a:['Police detective','Firefighter','Taxi driver','Secret agent'],icons:['🕵️‍♂️','🚒','🚕','🕶️'],correct:0,hint:'He catches baddies for his job.',why:'John is a police detective.'},
+ {cat:'Lincoln picture question',scene:'🎄🎁✨',q:'What party is it?',a:['Christmas party','Birthday party','Halloween party','Wedding'],icons:['🎄','🎂','🎃','💍'],correct:0,hint:'Look for the tree and presents.',why:'It is a Christmas party. Ka pai, Lincoln!'},
+ {cat:'Mum question',scene:'🌿🔴🎄',q:'What is John’s wife’s name?',a:['Holly','Mary','Sarah','Kate'],icons:['🌿','⭐','🌸','🦋'],correct:0,hint:'Her name is a Christmas plant.',why:'Her name is Holly.'},
+ {cat:'Dad question',scene:'✈️🌴🏙️',q:'Which city has John flown to?',a:['Los Angeles','New York','Chicago','Las Vegas'],icons:['🌴','🗽','🌬️','🎲'],correct:0,hint:'Holly works there and it is sunny.',why:'John flies to Los Angeles.'},
+ {cat:'Jacob question',scene:'🏢🎄🌃',q:'What is the big party building called?',a:['Nakatomi Plaza','Empire State Building','Wayne Tower','The Shard'],icons:['🏢','🗽','🦇','🔺'],correct:0,hint:'It starts with N. Knock-a-tommy!',why:'It is Nakatomi Plaza.'},
+ {cat:'Lincoln picture question',scene:'🚘🎶😄',q:'Who drives John in the long car?',a:['Argyle','Hans','Holly','Al'],icons:['🚘','😈','👩','👮'],correct:0,hint:'He plays music and waits in the car park.',why:'Argyle drives the limousine. Ka pai, Lincoln!'},
+ {cat:'Mum question',scene:'😈🎩🏢',q:'Who is the boss of the baddies?',a:['Hans Gruber','The Grinch','Darth Vader','Captain Hook'],icons:['😈','💚','⚫','🪝'],correct:0,hint:'He wears a smart suit and talks calmly.',why:'Hans Gruber is the baddie boss.'},
+ {cat:'Dad question',scene:'👮📻🍩',q:'Which police officer helps John on the radio?',a:['Sergeant Al Powell','Officer Argyle','Chief Holly','Detective Hans'],icons:['👮','🚘','👩','😈'],correct:0,hint:'His name is Al and he likes Twinkies.',why:'Sergeant Al Powell helps John.'},
+ {cat:'Jacob question',scene:'🔐💰💵',q:'What does Hans want from the vault?',a:['Valuable bonds, like money','Christmas presents','A giant pizza','A Christmas tree'],icons:['💰','🎁','🍕','🎄'],correct:0,hint:'He wants something worth lots of money.',why:'Hans wants the valuable bonds.'},
+ {cat:'Lincoln picture question',scene:'👣✈️😌',q:'Why has John got no shoes on?',a:['He took them off to relax','He went swimming','He lost a bet','They turned into presents'],icons:['👣','🏊','🎲','🎁'],correct:0,hint:'After the plane, he wiggled his toes.',why:'John took his shoes off to relax. Ka pai, Lincoln!'}
 ];
 let order=[],qi=0,score=0,answered=false,sound=true,hintUsed=false,fiftyUsed=false;
 const $=id=>document.getElementById(id);
@@ -134,11 +141,12 @@ function show(){
  $('floorText').textContent=`Climbing Nakatomi Plaza • Floor ${qi+1} of 10`;
  $('scoreText').textContent=`${score} / 10`;
  $('bar').style.width=`${qi*10}%`;
- $('qMeta').textContent=`Question ${qi+1} of 10`;$('category').textContent=q.cat;$('question').textContent=q.q;
+ $('qMeta').textContent=`Question ${qi+1} of 10`;$('category').textContent=q.cat;$('question').textContent=q.q;$('scene').textContent=q.scene;$('guideTitle').textContent=p.name==='Lincoln'?'Kapai says: your turn, Lincoln!':`Kapai says: ${p.name}, listen and look!`;$('guideText').textContent=p.name==='Lincoln'?'Tap a big picture. I will read every word for you.':'Tap Listen if you want me to read it out loud.';
  $('feedback').className='feedback';$('feedback').innerHTML='';$('nextBtn').className='nextbtn';
  $('hintBtn').disabled=hintUsed;$('fiftyBtn').disabled=fiftyUsed;
- $('answers').innerHTML=q.choices.map((c,i)=>`<button class="answer" data-i="${i}"><span class="letter">${'ABCD'[i]}</span>${c.text}</button>`).join('');
+ $('answers').innerHTML=q.choices.map((c,i)=>`<button class="answer" data-i="${i}" aria-label="${c.text}"><span class="letter">${'ABCD'[i]}</span><span class="icon">${q.icons[q.a.indexOf(c.text)]}</span>${c.text}</button>`).join('');
  document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+ setTimeout(readQuestion,350);
 }
 function choose(i){
  if(answered)return;answered=true;const q=order[qi],p=players[qi%4],ok=q.choices[i].ok;
@@ -149,7 +157,7 @@ function choose(i){
  $('feedback').innerHTML=`<b>${ok?'🎉 Correct!':'💥 Not quite!'}</b><br>${q.why}<br><b>${score>=6?'Prize unlocked already. Keep going for glory!':need?`You need ${need} more correct from ${left} question${left===1?'':'s'} left.`:'Keep climbing!'}</b>`;
  $('feedback').classList.add('show');
  $('nextBtn').textContent=qi===9?'Open the prize vault 🔐':`Next: ${players[(qi+1)%4].name} →`;
- $('nextBtn').classList.add('show');$('nextBtn').focus();
+ $('nextBtn').classList.add('show');try{const u=new SpeechSynthesisUtterance(ok?'Correct! '+q.why:'Not quite. '+q.why);u.lang='en-NZ';u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}$('nextBtn').focus();
 }
 function finish(){
  $('gameScreen').style.display='none';$('resultScreen').style.display='block';
@@ -165,7 +173,8 @@ $('startBtn').onclick=start;$('againBtn').onclick=start;
 $('nextBtn').onclick=()=>{qi++;qi<10?show():finish()};
 $('hintBtn').onclick=()=>{if(answered||hintUsed)return;hintUsed=true;$('hintBtn').disabled=true;$('feedback').innerHTML=`<b>💡 Hint:</b> ${order[qi].hint}`;$('feedback').classList.add('show');beep(880,.15)};
 $('fiftyBtn').onclick=()=>{if(answered||fiftyUsed)return;fiftyUsed=true;$('fiftyBtn').disabled=true;let wrong=shuffle(order[qi].choices.map((c,i)=>c.ok?null:i).filter(x=>x!==null)).slice(0,2);document.querySelectorAll('.answer').forEach((b,i)=>{if(wrong.includes(i)){b.disabled=true;b.classList.add('dim')}});beep(740,.15)};
-$('readBtn').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`${players[qi%4].name}, ${order[qi].q} Options: ${order[qi].choices.map(c=>c.text).join(', ')}`);u.lang='en-NZ';u.rate=.92;speechSynthesis.speak(u)}catch(e){}};
+function readQuestion(){try{speechSynthesis.cancel();const p=players[qi%4];const intro=p.name==='Lincoln'?'Your turn, Lincoln! Look at the pictures.':'Your turn, '+p.name+'.';const u=new SpeechSynthesisUtterance(`${intro} ${order[qi].q} Is it: ${order[qi].choices.map(c=>c.text).join('? Or ')}? Tap the big picture you choose.`);u.lang='en-NZ';u.rate=.82;u.pitch=1.08;speechSynthesis.speak(u)}catch(e){}}
+$('readBtn').onclick=readQuestion;$('listenBtn').onclick=readQuestion;
 $('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 Sound on':'🔇 Sound off';$('soundBtn').setAttribute('aria-pressed',sound);if(sound)beep(880,.12)};
 playerCards($('startPlayers'));
 </script>
