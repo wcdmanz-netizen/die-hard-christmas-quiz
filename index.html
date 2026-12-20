@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nakatomi Christmas Quiz</title>
+<meta name="description" content="A four-player family quiz about the original Die Hard. Score 6 out of 10 to unlock the prize.">
+<style>
+:root{--ink:#fff7e8;--muted:#cbd5e1;--red:#e63946;--gold:#ffd166;--green:#2ec4b6;--panel:rgba(10,18,35,.88);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#07111f}
+body{min-height:100svh;overflow-x:hidden;background:
+radial-gradient(circle at 15% 10%,rgba(230,57,70,.32),transparent 28rem),
+radial-gradient(circle at 88% 18%,rgba(255,209,102,.24),transparent 24rem),
+linear-gradient(180deg,#07111f 0%,#0b1d33 58%,#160f1d 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(#fff 1px,transparent 1.4px),radial-gradient(#ffd166 1px,transparent 1.4px);background-size:83px 83px,137px 137px;background-position:0 0,31px 47px}
+.skyline{position:fixed;left:0;right:0;bottom:0;height:34vh;pointer-events:none;opacity:.5;background:
+linear-gradient(90deg,transparent 0 4%,#020617 4% 13%,transparent 13% 17%,#020617 17% 31%,transparent 31% 36%,#020617 36% 48%,transparent 48% 54%,#020617 54% 68%,transparent 68% 73%,#020617 73% 86%,transparent 86% 90%,#020617 90% 100%);
+clip-path:polygon(0 62%,4% 62%,4% 28%,13% 28%,13% 48%,17% 48%,17% 8%,31% 8%,31% 42%,36% 42%,36% 18%,48% 18%,48% 55%,54% 55%,54% 4%,68% 4%,68% 38%,73% 38%,73% 24%,86% 24%,86% 52%,90% 52%,90% 34%,100% 34%,100% 100%,0 100%)}
+.wrap{position:relative;z-index:1;width:min(980px,100%);margin:auto;padding:clamp(14px,3vw,34px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.08);font-weight:800;letter-spacing:.02em}
+.sound{border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}
+.hero{text-align:center;padding:clamp(22px,5vw,52px) clamp(16px,4vw,46px);background:var(--panel);border:1px solid var(--line);border-radius:32px;box-shadow:0 24px 80px rgba(0,0,0,.45);backdrop-filter:blur(14px)}
+.eyebrow{color:var(--gold);font-weight:950;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.6rem,9vw,6.4rem);line-height:.9;margin:.18em 0 .22em;letter-spacing:-.055em;text-transform:uppercase}
+h1 span{color:var(--red);text-shadow:0 4px 0 #7f1d1d}
+.sub{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--muted);max-width:720px;margin:auto;line-height:1.45}
+.players{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+.player{padding:18px 10px;border-radius:22px;background:rgba(255,255,255,.07);border:2px solid transparent;transition:.25s}
+.player .face{font-size:2.35rem;display:block;margin-bottom:5px}.player b{font-size:1.12rem}.player small{display:block;color:var(--muted);margin-top:3px}
+.player.active{border-color:var(--gold);background:rgba(255,209,102,.14);transform:translateY(-4px) scale(1.03)}
+.rules{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 26px}.rules span{background:#fff;color:#111827;border-radius:999px;padding:9px 13px;font-weight:900}
+.bigbtn,.nextbtn{border:0;border-radius:999px;background:linear-gradient(135deg,#ff5964,#c1121f);color:white;font-size:clamp(1.15rem,3vw,1.45rem);font-weight:1000;padding:17px 30px;cursor:pointer;box-shadow:0 12px 30px rgba(230,57,70,.38);transition:.2s}
+.bigbtn:hover,.nextbtn:hover{transform:translateY(-2px) scale(1.02)}button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.game{display:none}.hud{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-bottom:14px}
+.turn{font-size:clamp(1.25rem,4vw,2rem);font-weight:1000}.turn span{color:var(--gold)}
+.score{background:rgba(255,255,255,.09);border:1px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:950;text-align:center}.score b{font-size:1.5rem;color:var(--gold)}
+.progress{height:16px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin:12px 0 18px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));border-radius:999px;transition:width .5s}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:clamp(20px,4vw,38px);box-shadow:0 24px 80px rgba(0,0,0,.42)}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-weight:850;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
+.q{font-size:clamp(1.65rem,5vw,3rem);line-height:1.12;margin:18px 0 24px;letter-spacing:-.025em}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.answer{text-align:left;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.075);color:var(--ink);border-radius:20px;padding:18px;font-size:clamp(1rem,2.7vw,1.25rem);font-weight:900;cursor:pointer;min-height:76px;transition:.18s}
+.answer:hover:not(:disabled){transform:translateY(-2px);border-color:var(--gold);background:rgba(255,209,102,.13)}
+.answer .letter{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#111827;margin-right:10px}
+.answer.correct{background:#14532d;border-color:#4ade80}.answer.wrong{background:#7f1d1d;border-color:#f87171}.answer.dim{opacity:.38}
+.feedback{display:none;margin-top:20px;padding:18px;border-radius:20px;background:rgba(255,255,255,.08);line-height:1.45}.feedback.show{display:block}.feedback b{font-size:1.25rem}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tool{border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);padding:11px 15px;border-radius:999px;font-weight:900;cursor:pointer}.tool:disabled{opacity:.4;cursor:not-allowed}
+.nextbtn{display:none;margin-top:18px;width:100%}.nextbtn.show{display:block}
+.result{display:none;text-align:center}.vault{font-size:6rem;line-height:1;filter:drop-shadow(0 16px 24px rgba(0,0,0,.45))}.result h2{font-size:clamp(2.4rem,8vw,5rem);margin:.15em 0}.result p{font-size:1.25rem;color:var(--muted);line-height:1.5}
+.finalscores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}.finalscores div{background:rgba(255,255,255,.08);border-radius:20px;padding:16px}.finalscores b{font-size:2rem;display:block;color:var(--gold)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.piece{position:absolute;top:-20px;width:10px;height:18px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media(max-width:680px){.players,.finalscores{grid-template-columns:1fr 1fr}.answers{grid-template-columns:1fr}.hud{grid-template-columns:1fr}.score{text-align:left}.top{align-items:flex-start}.badge{font-size:.82rem}}
+</style>
+</head>
+<body>
+<div class="skyline"></div><div class="confetti" id="confetti"></div>
+<main class="wrap">
+ <div class="top"><div class="badge">🎄 Nakatomi Plaza • Christmas Eve</div><button class="sound" id="soundBtn" aria-pressed="true">🔊 Sound on</button></div>
+
+ <section class="hero" id="startScreen">
+  <div class="eyebrow">The official family movie mission</div>
+  <h1>Die Hard<br><span>Christmas Quiz</span></h1>
+  <p class="sub">Four players. Ten questions. Take turns, help each other spot the clues, and score <b>6 or more</b> to unlock Bex's prize.</p>
+  <div class="players" id="startPlayers"></div>
+  <div class="rules"><span>🎯 10 questions</span><span>🏆 6+ wins the prize</span><span>💡 2 lifelines</span><span>👀 Watch closely</span></div>
+  <button class="bigbtn" id="startBtn">Start the mission ▶</button>
+  <p style="color:var(--muted)">Best played after the movie. No timers, no trick questions for Lincoln.</p>
+ </section>
+
+ <section class="game" id="gameScreen" aria-live="polite">
+  <div class="hud"><div><div class="turn" id="turnText"></div><div style="color:var(--muted);font-weight:800" id="floorText"></div></div><div class="score">TEAM SCORE<br><b id="scoreText">0 / 10</b><br><small>Need 6 to win</small></div></div>
+  <div class="players" id="gamePlayers" style="margin:0 0 14px"></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <article class="card" id="card">
+   <div class="meta"><span id="qMeta"></span><span id="category"></span></div>
+   <h2 class="q" id="question"></h2>
+   <div class="answers" id="answers"></div>
+   <div class="feedback" id="feedback"></div>
+   <div class="tools">
+    <button class="tool" id="hintBtn">💡 Hint</button>
+    <button class="tool" id="fiftyBtn">✂️ 50/50</button>
+    <button class="tool" id="readBtn">🔊 Read question</button>
+   </div>
+   <button class="nextbtn" id="nextBtn">Next player →</button>
+  </article>
+ </section>
+
+ <section class="hero result" id="resultScreen">
+  <div class="vault" id="vault">🔐</div>
+  <div class="eyebrow">Final team score</div>
+  <h2 id="resultTitle"></h2>
+  <p id="resultText"></p>
+  <div class="finalscores" id="finalScores"></div>
+  <button class="bigbtn" id="againBtn">Play again ↻</button>
+ </section>
+</main>
+<script>
+const players=[
+ {name:'Jacob',face:'🦖',role:'Pepperoni Patrol'},
+ {name:'Lincoln',face:'🍍',role:'Pineapple Power'},
+ {name:'Mum',face:'👑',role:'Prize Keeper'},
+ {name:'Dad',face:'🎅',role:'Quiz Captain'}
+];
+const questions=[
+ {cat:'Meet the hero',q:'What is John McClane’s job?',a:['New York police detective','Firefighter','Taxi driver','Secret agent'],correct:0,hint:'He has come from New York, and solving trouble is literally his job.',why:'John McClane is a New York City police detective.'},
+ {cat:'Christmas trip',q:'Which city has John travelled to for Christmas?',a:['Los Angeles','New York','Chicago','Las Vegas'],correct:0,hint:'His wife Holly works there, and the weather is much warmer than New York.',why:'John flies to Los Angeles to see Holly and the kids.'},
+ {cat:'Family',q:'What is John’s wife’s name?',a:['Holly','Mary','Sarah','Kate'],correct:0,hint:'It is also a Christmas plant with red berries.',why:'Her name is Holly McClane, perfect for a Christmas movie.'},
+ {cat:'The building',q:'What is the tall building where the Christmas party happens?',a:['Nakatomi Plaza','Empire State Building','Wayne Tower','The Shard'],correct:0,hint:'It starts with N and sounds a bit like “knock-a-tommy”.',why:'The party is at Nakatomi Plaza.'},
+ {cat:'The party',q:'What are Holly and her workmates celebrating?',a:['Christmas','A birthday','Halloween','A wedding'],correct:0,hint:'There is a tree, decorations, and it is 24 December.',why:'It is the company Christmas party on Christmas Eve.'},
+ {cat:'The driver',q:'Who drives John from the airport in the limousine?',a:['Argyle','Al Powell','Hans Gruber','Harry Ellis'],correct:0,hint:'His name starts with A, and he waits in the car park with music.',why:'Argyle is John’s friendly limo driver.'},
+ {cat:'The baddie',q:'Who is the leader of the baddies?',a:['Hans Gruber','Darth Vader','The Grinch','Captain Hook'],correct:0,hint:'He wears a smart suit and speaks very calmly.',why:'Hans Gruber is in charge of the gang.'},
+ {cat:'John’s helper',q:'Which police officer talks to John on the radio and believes him?',a:['Sergeant Al Powell','Officer Argyle','Chief Holly','Detective Hans'],correct:0,hint:'He buys Twinkies and his first name is Al.',why:'Sergeant Al Powell becomes John’s friend over the radio.'},
+ {cat:'The secret plan',q:'What does Hans really want from the building’s vault?',a:['Valuable bonds, like money','Christmas presents','A giant pizza','The company Christmas tree'],correct:0,hint:'He pretends it is about politics, but really he wants something valuable.',why:'Hans wants the bearer bonds locked in the Nakatomi vault.'},
+ {cat:'Bare feet',q:'Why does John spend much of the movie in bare feet?',a:['He took his shoes off to relax after flying','He lost a bet','He was going swimming','His shoes turned into presents'],correct:0,hint:'Someone on the plane told him to make fists with his toes.',why:'John removes his shoes and socks after the flight, then has no time to put them back on.'}
+];
+let order=[],qi=0,score=0,answered=false,sound=true,hintUsed=false,fiftyUsed=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function playerCards(el,active=-1){el.innerHTML=players.map((p,i)=>`<div class="player ${i===active?'active':''}"><span class="face">${p.face}</span><b>${p.name}</b><small>${p.role}${p.correct!==undefined?` • ${p.correct} correct`:''}</small></div>`).join('')}
+function beep(freq=660,dur=.12,type='sine'){if(!sound)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+dur)}catch(e){}}
+function fanfare(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.22,'triangle'),i*130))}
+function start(){
+ players.forEach(p=>p.correct=0);qi=0;score=0;hintUsed=false;fiftyUsed=false;
+ order=questions.map((q,i)=>({...q,choices:shuffle(q.a.map((text,j)=>({text,ok:j===q.correct})))}));
+ $('startScreen').style.display='none';$('resultScreen').style.display='none';$('gameScreen').style.display='block';
+ show();window.scrollTo({top:0,behavior:'smooth'});
+}
+function show(){
+ answered=false;const q=order[qi],p=players[qi%4];
+ playerCards($('gamePlayers'),qi%4);
+ $('turnText').innerHTML=`${p.face} <span>${p.name}</span>, this one is yours!`;
+ $('floorText').textContent=`Climbing Nakatomi Plaza • Floor ${qi+1} of 10`;
+ $('scoreText').textContent=`${score} / 10`;
+ $('bar').style.width=`${qi*10}%`;
+ $('qMeta').textContent=`Question ${qi+1} of 10`;$('category').textContent=q.cat;$('question').textContent=q.q;
+ $('feedback').className='feedback';$('feedback').innerHTML='';$('nextBtn').className='nextbtn';
+ $('hintBtn').disabled=hintUsed;$('fiftyBtn').disabled=fiftyUsed;
+ $('answers').innerHTML=q.choices.map((c,i)=>`<button class="answer" data-i="${i}"><span class="letter">${'ABCD'[i]}</span>${c.text}</button>`).join('');
+ document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+}
+function choose(i){
+ if(answered)return;answered=true;const q=order[qi],p=players[qi%4],ok=q.choices[i].ok;
+ if(ok){score++;p.correct++;fanfare()}else{beep(180,.28,'sawtooth');$('card').classList.remove('shake');void $('card').offsetWidth;$('card').classList.add('shake')}
+ document.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;if(q.choices[j].ok)b.classList.add('correct');else if(j===i)b.classList.add('wrong');else b.classList.add('dim')});
+ $('scoreText').textContent=`${score} / 10`;$('bar').style.width=`${(qi+1)*10}%`;playerCards($('gamePlayers'),qi%4);
+ const need=Math.max(0,6-score),left=9-qi;
+ $('feedback').innerHTML=`<b>${ok?'🎉 Correct!':'💥 Not quite!'}</b><br>${q.why}<br><b>${score>=6?'Prize unlocked already. Keep going for glory!':need?`You need ${need} more correct from ${left} question${left===1?'':'s'} left.`:'Keep climbing!'}</b>`;
+ $('feedback').classList.add('show');
+ $('nextBtn').textContent=qi===9?'Open the prize vault 🔐':`Next: ${players[(qi+1)%4].name} →`;
+ $('nextBtn').classList.add('show');$('nextBtn').focus();
+}
+function finish(){
+ $('gameScreen').style.display='none';$('resultScreen').style.display='block';
+ const win=score>=6;
+ $('vault').textContent=win?'🏆':'🔐';
+ $('resultTitle').textContent=win?`You scored ${score}/10. Prize unlocked!`:`You scored ${score}/10`;
+ $('resultText').innerHTML=win?'Yippee-ki-yay! Jacob, Lincoln, Mum and Dad have saved Christmas. <b>Bex, please reveal the prize!</b>':'So close, team. Hans is still holding the prize. Watch the clues, then try again. You need 6 correct.';
+ $('finalScores').innerHTML=players.map(p=>`<div><span style="font-size:2rem">${p.face}</span><b>${p.correct}</b>${p.name}<br><small>correct</small></div>`).join('');
+ if(win){fanfare();confetti()}window.scrollTo({top:0,behavior:'smooth'});
+}
+function confetti(){const box=$('confetti');box.innerHTML='';const cols=['#e63946','#ffd166','#2ec4b6','#fff','#4361ee'];for(let i=0;i<140;i++){const d=document.createElement('div');d.className='piece';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%cols.length];d.style.animationDuration=(2.4+Math.random()*2.4)+'s';d.style.animationDelay=(Math.random()*.7)+'s';d.style.transform=`rotate(${Math.random()*360}deg)`;box.appendChild(d)}setTimeout(()=>box.innerHTML='',6000)}
+$('startBtn').onclick=start;$('againBtn').onclick=start;
+$('nextBtn').onclick=()=>{qi++;qi<10?show():finish()};
+$('hintBtn').onclick=()=>{if(answered||hintUsed)return;hintUsed=true;$('hintBtn').disabled=true;$('feedback').innerHTML=`<b>💡 Hint:</b> ${order[qi].hint}`;$('feedback').classList.add('show');beep(880,.15)};
+$('fiftyBtn').onclick=()=>{if(answered||fiftyUsed)return;fiftyUsed=true;$('fiftyBtn').disabled=true;let wrong=shuffle(order[qi].choices.map((c,i)=>c.ok?null:i).filter(x=>x!==null)).slice(0,2);document.querySelectorAll('.answer').forEach((b,i)=>{if(wrong.includes(i)){b.disabled=true;b.classList.add('dim')}});beep(740,.15)};
+$('readBtn').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`${players[qi%4].name}, ${order[qi].q} Options: ${order[qi].choices.map(c=>c.text).join(', ')}`);u.lang='en-NZ';u.rate=.92;speechSynthesis.speak(u)}catch(e){}};
+$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 Sound on':'🔇 Sound off';$('soundBtn').setAttribute('aria-pressed',sound);if(sound)beep(880,.12)};
+playerCards($('startPlayers'));
+</script>
+</body>
+</html>
