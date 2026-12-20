@@ -66,7 +66,7 @@ h1 span{color:var(--red);text-shadow:0 4px 0 #7f1d1d}
  <section class="hero" id="startScreen">
   <div class="eyebrow">The official family movie mission</div>
   <h1>Die Hard<br><span>Christmas Quiz</span></h1>
-  <p class="sub">Four players. Ten picture questions. Kapai reads them out loud. Score <b>6 or more</b> to unlock Bex's prize.</p>
+  <p class="sub">Final mission: ten picture questions from the second half. Kapai reads them out loud. Score <b>6 or more</b> to unlock Bex's prize.</p>
   <div class="players" id="startPlayers"></div>
   <div class="rules"><span>🎯 10 questions</span><span>🏆 6+ wins the prize</span><span>💡 2 lifelines</span><span>👀 Watch closely</span></div>
   <button class="bigbtn" id="startBtn">Start the mission ▶</button>
@@ -111,16 +111,16 @@ const players=[
  {name:'Dad',face:'🎅',role:'Quiz Captain'}
 ];
 const questions=[
- {cat:'Jacob question',scene:'🕵️‍♂️⭐',q:'What is John McClane’s job?',a:['Police detective','Firefighter','Taxi driver','Secret agent'],icons:['🕵️‍♂️','🚒','🚕','🕶️'],correct:0,hint:'He catches baddies for his job.',why:'John is a police detective.'},
- {cat:'Lincoln picture question',scene:'🎄🎁✨',q:'What party is it?',a:['Christmas party','Birthday party','Halloween party','Wedding'],icons:['🎄','🎂','🎃','💍'],correct:0,hint:'Look for the tree and presents.',why:'It is a Christmas party. Ka pai, Lincoln!'},
- {cat:'Mum question',scene:'🌿🔴🎄',q:'What is John’s wife’s name?',a:['Holly','Mary','Sarah','Kate'],icons:['🌿','⭐','🌸','🦋'],correct:0,hint:'Her name is a Christmas plant.',why:'Her name is Holly.'},
- {cat:'Dad question',scene:'✈️🌴🏙️',q:'Which city has John flown to?',a:['Los Angeles','New York','Chicago','Las Vegas'],icons:['🌴','🗽','🌬️','🎲'],correct:0,hint:'Holly works there and it is sunny.',why:'John flies to Los Angeles.'},
- {cat:'Jacob question',scene:'🏢🎄🌃',q:'What is the big party building called?',a:['Nakatomi Plaza','Empire State Building','Wayne Tower','The Shard'],icons:['🏢','🗽','🦇','🔺'],correct:0,hint:'It starts with N. Knock-a-tommy!',why:'It is Nakatomi Plaza.'},
- {cat:'Lincoln picture question',scene:'🚘🎶😄',q:'Who drives John in the long car?',a:['Argyle','Hans','Holly','Al'],icons:['🚘','😈','👩','👮'],correct:0,hint:'He plays music and waits in the car park.',why:'Argyle drives the limousine. Ka pai, Lincoln!'},
- {cat:'Mum question',scene:'😈🎩🏢',q:'Who is the boss of the baddies?',a:['Hans Gruber','The Grinch','Darth Vader','Captain Hook'],icons:['😈','💚','⚫','🪝'],correct:0,hint:'He wears a smart suit and talks calmly.',why:'Hans Gruber is the baddie boss.'},
- {cat:'Dad question',scene:'👮📻🍩',q:'Which police officer helps John on the radio?',a:['Sergeant Al Powell','Officer Argyle','Chief Holly','Detective Hans'],icons:['👮','🚘','👩','😈'],correct:0,hint:'His name is Al and he likes Twinkies.',why:'Sergeant Al Powell helps John.'},
- {cat:'Jacob question',scene:'🔐💰💵',q:'What does Hans want from the vault?',a:['Valuable bonds, like money','Christmas presents','A giant pizza','A Christmas tree'],icons:['💰','🎁','🍕','🎄'],correct:0,hint:'He wants something worth lots of money.',why:'Hans wants the valuable bonds.'},
- {cat:'Lincoln picture question',scene:'👣✈️😌',q:'Why has John got no shoes on?',a:['He took them off to relax','He went swimming','He lost a bet','They turned into presents'],icons:['👣','🏊','🎲','🎁'],correct:0,hint:'After the plane, he wiggled his toes.',why:'John took his shoes off to relax. Ka pai, Lincoln!'}
+ {cat:'Jacob question',scene:'👮📻⭐',q:'Which police officer helps John on the radio?',a:['Sergeant Al Powell','Officer Argyle','Chief Holly','Detective Hans'],icons:['👮','🚘','👩','😈'],correct:0,hint:'His name is Al.',why:'Sergeant Al Powell helps John.'},
+ {cat:'Lincoln picture question',scene:'👮🍰😋',q:'What yummy snack does Al buy?',a:['Twinkies','Pizza','Ice cream','Popcorn'],icons:['🍰','🍕','🍦','🍿'],correct:0,hint:'They are little yellow cakes.',why:'Al buys Twinkies. Ka pai, Lincoln!'},
+ {cat:'Mum question',scene:'🔐💰💵',q:'What does Hans want from the vault?',a:['Valuable bonds, like money','Christmas presents','A giant pizza','A Christmas tree'],icons:['💰','🎁','🍕','🎄'],correct:0,hint:'He wants something worth lots of money.',why:'Hans wants the valuable bonds.'},
+ {cat:'Dad question',scene:'📺🎤😬',q:'Who is the annoying TV reporter?',a:['Richard Thornburg','Argyle','Al Powell','Joseph Takagi'],icons:['🎤','🚘','👮','🏢'],correct:0,hint:'Holly punches him at the end.',why:'Richard Thornburg is the reporter.'},
+ {cat:'Jacob question',scene:'🏢🔥🚁',q:'How does John escape the roof explosion?',a:['He jumps with a fire hose tied around him','He flies a helicopter','He uses a parachute','He slides down a Christmas tree'],icons:['🧯','🚁','🪂','🎄'],correct:0,hint:'He ties something long and strong around his waist.',why:'John jumps from the roof with a fire hose.'},
+ {cat:'Lincoln picture question',scene:'❄️📄✨',q:'What falls from the building like snow?',a:['Paper money and papers','Real snowballs','Christmas presents','Pineapples'],icons:['📄','☃️','🎁','🍍'],correct:0,hint:'It flutters down white and flat.',why:'Papers fall like snow. Ka pai, Lincoln!'},
+ {cat:'Mum question',scene:'⌚👩😱',q:'What does Hans hold onto at the end?',a:['Holly’s watch','John’s shoe','A Christmas present','Argyle’s car keys'],icons:['⌚','👟','🎁','🔑'],correct:0,hint:'John unclips it to save Holly.',why:'Hans holds Holly’s watch.'},
+ {cat:'Dad question',scene:'🔐⚡🏢',q:'What finally opens the last vault lock?',a:['The power is cut','Hans guesses the password','John kicks it','Argyle finds a key'],icons:['⚡','🔢','🦶','🔑'],correct:0,hint:'The FBI plan helps Hans by accident.',why:'Cutting the power opens the final lock.'},
+ {cat:'Jacob question',scene:'🚘🎶🏆',q:'Who drives John and Holly away at the end?',a:['Argyle','Hans','Al Powell','Richard Thornburg'],icons:['🚘','😈','👮','🎤'],correct:0,hint:'He waited in the car park all night.',why:'Argyle drives them away.'},
+ {cat:'Lincoln picture question',scene:'🎄❤️🏆',q:'Who saves Holly at the end?',a:['John','Hans','The Grinch','Santa'],icons:['🦸','😈','💚','🎅'],correct:0,hint:'He is Holly’s husband and has bare feet.',why:'John saves Holly. Ka pai, Lincoln!'}
 ];
 let order=[],qi=0,score=0,answered=false,sound=true,hintUsed=false,fiftyUsed=false;
 const $=id=>document.getElementById(id);
